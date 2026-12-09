@@ -155,3 +155,26 @@ body {background:#e3eaf0;align-items:center;justify-content:center;}
  .hero {min-height:0;height:auto;}
 }
 @media(max-height:480px){.stage {height:auto;min-height:100dvh;overflow:visible;} #screen{overflow:visible;}}
+
+/* Keep navigation, action cues and feedback consistent across lesson screens. */
+.top .brand { flex: 0 1 auto; }
+.top nav { align-content: start; }
+.top .snd { width: auto; height: auto; align-self: start; }
+#screen h2 { line-height: 1.5; margin-block-end: .65rem; }
+#screen h2 + p { margin-block: 0 1rem; }
+#screen :is(.g2,.g3,.g5) { align-items: start; gap: .85rem; }
+#screen .c { padding: 1rem; border-radius: .8rem; box-shadow: 0 1px 4px #17384d20; }
+.stage :is(.btn,.nb,.opt,button.pw) { border-radius: .6rem; }
+.stage .btn { background: #20526c; color: white; }
+.stage .btn.t { background: #e2eef1; color: #174457; border: 1px solid #91b3bf; }
+.stage .flip { border: 1px solid #91b3bf; }
+.stage .flip.on,.stage .pw.pick { border: 2px solid #1f6677; background: #eaf5f4; }
+.stage .ans,.stage .note { line-height: 1.65; }
+.stage .ans { border-block-start: 1px solid #bad6d9; padding-block-start: .55rem; }
+.stage .bot .nb:disabled { background: #d8e0e5; color: #495862; cursor: not-allowed; }
+.stage .mod { width: min(30rem,92%); max-height: 85dvh; overflow: auto; padding: 1.25rem; }
+.stage .mod.ok .btn { background: #206044; }
+.stage .mod.bad .btn { background: #963b38; }
+@media (min-width:701px) and (max-width:1100px) {
+  #screen .g5 { grid-template-columns: repeat(2,minmax(0,1fr)); }
+}
