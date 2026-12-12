@@ -1,7 +1,7 @@
 (()=>{
 const $=s=>document.querySelector(s),H=(s)=>s;
 const SC=[['home',0],['goals',1],['what',2],['why',2],['props',2],['compare',2],['prot',2],['a1',3],['a2',3],['a4',3],['a3',3],['results',3],['sum',4],['quiz',4],['end',4]];
-const TABS=[['الرئيسية',0],['الأهداف',1],['المحتوى',2],['الأنشطة',7],['التقويم',11]];
+const TABS=[['الرئيسية',0],['أهدافي',1],['أستكشف',2],['أتدرّب',7],['أقيّم تعلّمي',11]];
 let st={i:0,a1:0,a2:{p:{},sel:null,done:0},a3:{n:0,sc:0},q:{fin:0,wg:0},snd:1,demo:null,open:{},rv:0,a4:{seq:[],done:0},sn:{},dv:[0,0],hs:{}};
 try{Object.assign(st,JSON.parse(sessionStorage.getItem('pw5-results-v1')||'{}'))}catch(e){}
 const save=()=>{try{sessionStorage.setItem('pw5-results-v1',JSON.stringify(st))}catch(e){}};
