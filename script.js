@@ -1,10 +1,10 @@
 (()=>{
 const $=s=>document.querySelector(s),H=(s)=>s;
-const SC=[['home',0],['goals',1],['what',2],['why',2],['props',2],['compare',2],['prot',2],['a1',3],['a2',3],['a4',3],['a3',3],['sum',4],['quiz',4],['end',4]];
+const SC=[['home',0],['goals',1],['what',2],['why',2],['props',2],['compare',2],['prot',2],['a1',3],['a2',3],['a4',3],['a3',3],['results',3],['sum',4],['quiz',4],['end',4]];
 const TABS=[['الرئيسية',0],['الأهداف',1],['المحتوى',2],['الأنشطة',7],['التقويم',11]];
 let st={i:0,a1:0,a2:{p:{},sel:null,done:0},a3:{n:0,sc:0},q:{fin:0,wg:0},snd:1,demo:null,open:{},rv:0,a4:{seq:[],done:0},sn:{},dv:[0,0],hs:{}};
-try{Object.assign(st,JSON.parse(sessionStorage.getItem('pw5')||'{}'))}catch(e){}
-const save=()=>{try{sessionStorage.setItem('pw5',JSON.stringify(st))}catch(e){}};
+try{Object.assign(st,JSON.parse(sessionStorage.getItem('pw5-results-v1')||'{}'))}catch(e){}
+const save=()=>{try{sessionStorage.setItem('pw5-results-v1',JSON.stringify(st))}catch(e){}};
 let ac;
 function tone(c,f,t0,dur,type,vol,f2){const o=c.createOscillator(),g=c.createGain();o.type=type;o.frequency.setValueAtTime(f,c.currentTime+t0);if(f2)o.frequency.linearRampToValueAtTime(f2,c.currentTime+t0+dur);g.gain.setValueAtTime(vol,c.currentTime+t0);g.gain.exponentialRampToValueAtTime(.001,c.currentTime+t0+dur);o.connect(g);g.connect(c.destination);o.start(c.currentTime+t0);o.stop(c.currentTime+t0+dur+.02)}
 const applause = document.getElementById("correct-answer-sound");
@@ -32,7 +32,7 @@ const A2=[['123456',0],['password',0],['Ali2015',0],['Q7!mR2#vL9@',1],['Blue!Cam
 const A3=[['طلب منك صديقك كلمة مرور حسابك، ماذا تفعل؟',['أعطيه كلمة المرور لأنه صديقي','أرفض بلطف وأخبره أنها سرّية','أرسلها له في رسالة قصيرة'],1,'كلمة المرور سرّ خاص بك فقط، حتى مع أقرب الأصدقاء.'],
 ['ظهرت رسالة: «اكتب كلمة مرورك لتربح هدية!»',['أكتبها لأحصل على الهدية','أتجاهل الرسالة وأخبر والدي أو معلمي','أشاركها مع زملائي'],1,'الرسائل التي تطلب كلمة المرور خدعة. لا تكتبها، وأخبر شخصًا بالغًا موثوقًا.'],
 ['شعرت أن شخصًا عرف كلمة مرور حسابك. ماذا تفعل؟',['أغيّر كلمة المرور فورًا وأخبر والدي','أنتظر لأرى ماذا يحدث','أستخدم الكلمة نفسها في حساب آخر'],0,'أحسنت التصرّف بسرعة. تغيير كلمة المرور يقلّل خطر استخدام الكلمة القديمة.']];
-const HELP={what:'اضغط الخيارين لترى الفرق.',why:'اضغط كل البطاقات لتظهر المعلومات.',props:'اضغط كل البطاقات لتظهر المعلومات.',prot:'اضغط الخطوات الثلاث.',a1:'اضغط كلمة المرور التي تراها الأقوى.',a2:'اسحب البطاقة إلى المجموعة، أو اضغطها ثم اضغط عنوان المجموعة.',a4:'اضغط البطاقات لتكوين كلمة مرور ثم «تحقق».',a3:'اختر التصرف الصحيح.',quiz:'اضغطي «ابدأ التقويم» وأجيبي عن الأسئلة، ثم عودي واضغطي «أنهيت التقويم».'};const GO=[
+const HELP={results:'يمكنك التدريب على المهارات التي احتجت فيها إلى محاولة إضافية. لن تتغير نتيجتك الأولى.',what:'اضغط الخيارين لترى الفرق.',why:'اضغط كل البطاقات لتظهر المعلومات.',props:'اضغط كل البطاقات لتظهر المعلومات.',prot:'اضغط الخطوات الثلاث.',a1:'اضغط كلمة المرور التي تراها الأقوى.',a2:'اسحب البطاقة إلى المجموعة، أو اضغطها ثم اضغط عنوان المجموعة.',a4:'اضغط البطاقات لتكوين كلمة مرور ثم «تحقق».',a3:'اختر التصرف الصحيح.',quiz:'اضغط «ابدأ التقويم» وأجب عن الأسئلة، ثم عُد واضغط «أنهيت التقويم».'};const GO=[
   ['🔑','أن يتعرّف الطالب إلى دور كلمة المرور في حماية حسابه.'],
   ['⚖️','أن يميّز الطالب بين كلمات المرور القوية والضعيفة في الأمثلة المعروضة.'],
   ['🧩','أن يُنشئ الطالب كلمة مرور تدريبية قوية باستخدام البطاقات المتاحة.'],
@@ -42,7 +42,36 @@ const PR=[['📏','الطول','٨ أحرف فأكثر، وكلما زادت ك�
 const WHY=[['🎮','حساب اللعبة','بلا كلمة مرور قد يدخل غريب إلى حسابك ويأخذ إنجازاتك.'],['📧','بريدك ورسائلك','كلمة المرور تحمي رسائلك وصورك من أن يقرأها الآخرون.'],['🪪','معلوماتك الشخصية','تحمي اسمك ومدرستك ومعلومات أسرتك من الوصول غير المصرّح به.']];
 const SUM=[['🔑','كلمة المرور مفتاح رقمي يحمي حسابك.'],['📏','القوية طويلة ومتنوعة وصعبة التخمين.'],['🙈','لا تستخدم معلوماتك الشخصية فيها.'],['🗝️','لكل حساب كلمة مرور مختلفة.'],['🤫','لا تشارك كلمة مرورك، وغيّرها عند الشك.']];
 const bk=(k,t,ids)=>`<div class="bk ${k}" data-a="put" data-v="${k}"><b>${t}</b>${ids.map(i=>`<div class="pw" draggable="true" data-id="${i}" data-a="back" data-v="${i}">${A2[i][0]}</div>`).join('')}</div>`;
-const V={
+const skills=['تمييز كلمة المرور القوية','تصنيف كلمات المرور','إنشاء كلمة مرور قوية','حماية الحساب'];
+const groups=[[0],[1],[2],[3,4,5]];
+// Save the first completed run separately from optional practice.
+function attempt(k,correct){
+  const a=st.attempts||(st.attempts={});
+  const record=a[k]||(a[k]={count:0,done:false});
+  if(!record.done){record.count++;record.done=correct;}
+  else record.extra=(record.extra||0)+1;
+  save();
+}
+function trained(i){return groups[i].some(k=>st.attempts?.[k]?.count>1)}
+function results(){
+  return '<h2>نتائج أنشطتي</h2><p>أحسنت! أكملت الأنشطة الأربعة.</p>'+skills.map((name,i)=>{
+    const retry=trained(i),tone=retry?'#155786':'#126446';
+    return '<div class="c" style="display:flex;flex-wrap:wrap;align-items:center;gap:.4em;margin:.45em 0;padding:.55em .8em"><b style="flex:1 1 13em">'+name+'</b><span style="flex:1 1 12em;color:'+tone+';font-weight:700">'+(retry?'↻ أتقنت بعد التدريب':'✓ أتقنت من المحاولة الأولى')+'</span>'+(retry?'<button class="btn t" style="font-size:.9em;padding:.45em .8em" data-a="practice" data-v="'+i+'" aria-label="تدرّب مرة أخرى على '+name+'">تدرّب مرة أخرى</button>':'')+'</div>';
+  }).join('')+'<p>اضغط «التالي» للانتقال إلى الملخص.</p>';
+}
+function practice(i){
+  if(!trained(i)||st.practice)return;
+  const key=SC[7+i][0];
+  st.practice={key,answer:st[key],hs:st.hs,tries:st.tries||{}};
+  st.hs={};st.tries={};
+  st[key]=[0,{p:{},sel:null,done:0},{seq:[],done:0},{n:0,sc:0}][i];
+  st.i=7+i;r();
+}
+function returnResults(){
+  const x=st.practice;st[x.key]=x.answer;st.hs=x.hs;st.tries=x.tries;
+  delete st.practice;stopAu();st.i=11;r();
+}
+const V={results,
 home:()=>`<div class="hero"><div><h1>الأمان عبر الإنترنت</h1><h2 style="color:var(--b)">إنشاء كلمة مرور قوية وحمايتها</h2><p>تقنية المعلومات – الصف الخامس الأساسي – الوحدة الثالثة: الإنترنت</p><p>هل تعرف كيف تمنع الغرباء من دخول حسابك؟ مرحبًا بك! هيّا نتعلم كيف نحمي حساباتنا بكلمة مرور قوية.</p><br><button class="btn" data-a="go" data-v="1">▶ ابدأ التعلم</button></div><img src="shield.svg" alt="درع حماية"></div>`,
 goals:()=>`<h2>🎯 أهداف التعلّم</h2><p>بنهاية الدرس، يُتوقّع من الطالب تحقيق الأهداف الآتية.</p><div class="g2">${GO.map(g=>`<div class="c"><div class="ic">${g[0]}</div><p>${g[1]}</p></div>`).join('')}</div>`,
 what:()=>`<h2>ما كلمة المرور؟</h2><div class="g2"><div class="c"><p>🔑 <b>كلمة المرور:</b> مفتاح رقمي سرّي يحمي حسابك ومعلوماتك.</p><p>👤 <b>الحساب الرقمي:</b> مكانك الخاص على الإنترنت، مثل بريدك أو حساب لعبتك.</p><p>🛡️ <b>حماية الحساب:</b> منع أي شخص غير مصرّح له من الدخول.</p><p><b>جرّب بنفسك:</b></p><button class="btn t" data-a="demo" data-v="0">حساب بلا كلمة مرور</button> <button class="btn" data-a="demo" data-v="1">حساب بكلمة مرور</button></div><div class="c" style="text-align:center"><div>${st.demo===null?'<div class="ic" style="font-size:calc(7*var(--u))">👤</div>':lockSvg(st.demo!=1)}</div><p><b>${st.demo===null?'اختر حسابًا لتكتشف دور كلمة المرور':st.demo==1?'🚫 حاول غريب الدخول فمُنع! كلمة المرور حمت الحساب.':'⚠️ دخل غريب بسهولة وقرأ المعلومات! الحساب غير محمي.'}</b></p></div></div>`,
@@ -53,10 +82,10 @@ prot:()=>`<h2>كيف نحمي كلمة المرور؟</h2><p>إذا شككت أ�
 a1:()=>`<h2>نشاط ١: اختر كلمة المرور الأقوى</h2>${A1.map((o,k)=>`<button class="opt" data-a="a1" data-v="${k}"><span dir="ltr" class="pw" style="border:0;padding:0">${o[0]}</span></button>`).join('')}${HB('a1','تخيّل أنك تحاول تخمين كل كلمة. ما الذي يجعل إحداها أصعب من غيرها؟')}${st.a1?'<div class="note">✅ أحسنت! أكملت النشاط. يمكنك المحاولة مجددًا أو الضغط على «التالي».</div>':''}`,
 a2:()=>{const p=st.a2.p,n=Object.keys(p).length;return`<h2>نشاط ٢: صنّف كلمات المرور</h2><p>اسحب البطاقة إلى مجموعتها، أو اضغط البطاقة ثم اضغط المجموعة.</p><div class="g3" style="grid-template-columns:1.2fr 1fr 1fr"><div class="c" data-a="pool">${[0,3,4,1,5,2].map(i=>p[i]?'':`<div class="pw ${st.a2.sel===i?'pick':''}" draggable="true" data-id="${i}" data-a="sel" data-v="${i}" style="margin:calc(.5*var(--u)) 0">${A2[i][0]}</div>`).join('')||'<p>✔ وُضعت كل البطاقات</p>'}</div>${bk('s','كلمات مرور قوية',A2.map((x,i)=>i).filter(i=>p[i]=='s'))}${bk('w','كلمات مرور ضعيفة',A2.map((x,i)=>i).filter(i=>p[i]=='w'))}</div><br><button class="btn" data-a="chk" ${n<6?'disabled style="opacity:.5"':''}>تحقق</button> <button class="btn t" data-a="rs2">إعادة</button>${HB('a2','اختر بطاقتين وقارن بينهما. أيّهما أسهل في التخمين؟ ولماذا؟')}${DN.a2()?'<div class="note">✅ أكملت التصنيف بنجاح.</div>':''}`},
 a4:()=>{const q=st.a4.seq,pw=q.map(i=>T[i]).join('');return`<h2>نشاط ٣: كوّن كلمة مرور قوية</h2><p>لحساب تدريبي: اضغط البطاقات لتكوين كلمة مرور، واضغط على الجزء المختار لإزالته.</p><div class="pw" style="min-height:calc(5*var(--v));margin:calc(.6*var(--u)) 0">${q.map((i,k)=>`<span data-a="rm" data-v="${k}" style="cursor:pointer;margin:0 calc(.2*var(--u));background:#e3f0ff;border-radius:calc(.6*var(--u));padding:0 calc(.5*var(--u))">${T[i]}</span>`).join('')||'&nbsp;'}</div><div style="display:flex;flex-wrap:wrap;gap:calc(.8*var(--u));margin:calc(.8*var(--u)) 0">${T.map((x,i)=>q.includes(i)?'':`<button class="pw" data-a="tile" data-v="${i}">${x}</button>`).join('')}</div>${(()=>{const m=CR.filter(c=>pw&&c[1](pw)).length;return`<div style="background:#d6e3f2;border-radius:calc(1*var(--u));height:calc(1.6*var(--u));overflow:hidden;margin:calc(.6*var(--u)) 0"><i style="display:block;height:100%;width:${m/6*100}%;background:${m<3?'#d64545':m<6?'#f0a020':'#1b9e5a'};transition:width .3s"></i></div><b>قوة كلمة المرور: ${m<3?'ضعيفة':m<6?'متوسطة':'قوية'}</b>`})()}<div class="g3">${CR.map(c=>`<span>${c[1](pw)&&pw?'✅':'⬜'} ${c[0]}</span>`).join('')}</div><br><button class="btn" data-a="chk4">تحقق</button> <button class="btn t" data-a="rs4">إعادة</button>${HB('a4','غيّر جزءًا واحدًا وراقب المؤشر. أيّ شرط تأثّر بالتغيير؟')}${DN.a4()?'<div class="note">✅ كوّنت كلمة مرور قوية. لا تستخدم كلمة مرورك الحقيقية في أي أمثلة.</div>':''}`},
-a3:()=>{const k=st.a3.n;if(k>=3)return`<h2>نشاط ٤: احمِ حسابك</h2><div class="c"><div class="ic">🛡️</div><p><b>أحسنت! أصبت ${st.a3.sc} من 3 مواقف.</b></p><br><button class="btn t" data-a="rs3">إعادة النشاط</button></div>`;const s=A3[k];return`<h2>نشاط ٤: احمِ حسابك (${k+1}/3)</h2><div class="c"><p><b>${s[0]}</b></p>${s[1].map((o,j)=>`<button class="opt" data-a="a3" data-v="${j}">${o}</button>`).join('')}${HB('a3'+k,H3[k])}</div>`},
-sum:()=>`<h2>ملخص الدرس</h2><div class="g5">${SUM.map(s=>`<div class="c" style="text-align:center"><div class="ic">${s[0]}</div><p>${s[1]}</p></div>`).join('')}</div><br><button class="btn" data-a="go" data-v="12">انتقل إلى التقويم</button><div class="note">📚 مصادر إضافية (تحتاج اتصالًا بالإنترنت): <a href="https://youtu.be/2z8ahml8TKA" target="_blank" rel="noopener">▶ فيديو تعليمي</a></div>`,
-quiz:()=>st.q.fin?`<div class="c"><p>✔ انتهى التقويم. اضغطي «التالي».</p></div>`:WG(),
-end:()=>`<div style="text-align:center"><div class="ic" style="font-size:calc(6*var(--u))">🏆</div><h2>أحسنت! لقد أكملت الدرس</h2><p>تظهر نتيجتك في التقويم على منصة Wayground.</p><br><button class="btn" data-a="redo">إعادة التعلم</button> <button class="btn t" data-a="go" data-v="11">العودة إلى الملخص</button></div>`};
+a3:()=>{const k=st.a3.n;if(k>=3)return`<h2>نشاط ٤: احمِ حسابك</h2><div class="c"><div class="ic">🛡️</div><p><b>أحسنت! أكملت مواقف الحماية الثلاثة.</b></p><br><button class="btn t" data-a="rs3">إعادة النشاط</button></div>`;const s=A3[k];return`<h2>نشاط ٤: احمِ حسابك (${k+1}/3)</h2><div class="c"><p><b>${s[0]}</b></p>${s[1].map((o,j)=>`<button class="opt" data-a="a3" data-v="${j}">${o}</button>`).join('')}${HB('a3'+k,H3[k])}</div>`},
+sum:()=>`<h2>ملخص الدرس</h2><div class="g5">${SUM.map(s=>`<div class="c" style="text-align:center"><div class="ic">${s[0]}</div><p>${s[1]}</p></div>`).join('')}</div><br><button class="btn" data-a="go" data-v="13">انتقل إلى التقويم</button><div class="note">📚 مصادر إضافية (تحتاج اتصالًا بالإنترنت): <a href="https://youtu.be/2z8ahml8TKA" target="_blank" rel="noopener">▶ فيديو تعليمي</a></div>`,
+quiz:()=>st.q.fin?`<div class="c"><p>✔ انتهى التقويم. اضغط «التالي».</p></div>`:WG(),
+end:()=>`<div style="text-align:center"><div class="ic" style="font-size:calc(6*var(--u))">🏆</div><h2>أحسنت! أنجزت أنشطة الدرس</h2><p>تظهر نتيجتك في التقويم على منصة Wayground.</p><br><button class="btn" data-a="redo">إعادة التعلم</button> <button class="btn t" data-a="go" data-v="12">العودة إلى الملخص</button></div>`};
 const correctGroup = i => A2[i][1] ? 's' : 'w';
 const wrongGroups = () => A2.map((_, i) => i).filter(i => st.a2.p[i] !== correctGroup(i));
 const missingRules = () => {
@@ -92,20 +121,24 @@ function review(key,question,followUp){
   modal(0,'فكّر مرة أخرى',tries[key]===1?question:followUp,'إعادة المحاولة',r);
 }
 const WGU='https://wayground.com/join?gc=50914923';
-const WG=()=>`<h2>📝 التقويم الختامي</h2><div class="g2" style="grid-template-columns:1.3fr 1fr"><div class="c"><b>خطوات التقويم</b>${[['1','افتحي منصة Wayground بالزر «ابدأ التقويم».'],['2','أجيبي عن جميع الأسئلة.'],['3','عودي إلى هنا واضغطي «أنهيت التقويم».']].map(x=>`<div class="stp"><span>${x[0]}</span>${x[1]}</div>`).join('')}</div><div class="c wgc"><div class="ic">📝</div><p>رمز الانضمام</p><div class="code">50914923</div><a class="btn t" href="${WGU}" target="_blank" rel="noopener" data-a="wgo">ابدأ التقويم ↗</a>${st.q.wg?'<div style="margin-top:calc(1*var(--u))"><button class="btn" style="background:#1b9e5a" data-a="wgdone">✔ أنهيت التقويم</button></div>':''}</div></div><div class="note">يحتاج التقويم إلى اتصال بالإنترنت. يظهر زر «أنهيت التقويم» بعد فتح المنصة.</div>`;
+const WG=()=>`<h2>📝 التقويم الختامي</h2><div class="g2" style="grid-template-columns:1.3fr 1fr"><div class="c"><b>خطوات التقويم</b>${[['1','افتح منصة Wayground بالزر «ابدأ التقويم».'],['2','أجب عن جميع الأسئلة.'],['3','عُد إلى هنا واضغط «أنهيت التقويم».']].map(x=>`<div class="stp"><span>${x[0]}</span>${x[1]}</div>`).join('')}</div><div class="c wgc"><div class="ic">📝</div><p>رمز الانضمام</p><div class="code">50914923</div><a class="btn t" href="${WGU}" target="_blank" rel="noopener" data-a="wgo">ابدأ التقويم ↗</a>${st.q.wg?'<div style="margin-top:calc(1*var(--u))"><button class="btn" style="background:#1b9e5a" data-a="wgdone">✔ أنهيت التقويم</button></div>':''}</div></div><div class="note">يحتاج التقويم إلى اتصال بالإنترنت. يظهر زر «أنهيت التقويم» بعد فتح المنصة.</div>`;
 const lockSvg=o=>`<img alt="" src="${o?'lock-open':'lock-closed'}.svg" style="width:calc(12*var(--u))">`;
 const AUD={home:'home',what:'what',props:'props',a4:'create',end:'end'};let au=null;
 const asrc=v=>(window.AUDIO_DATA&&AUDIO_DATA[v])||''+v+'.m4a';
 function stopAu(){if(au){au.pause();au=null}setListenLabel()}
 function setListenLabel(){const button=$('#aud');if(button)button.textContent=au?'⏹ إيقاف الشرح':'🔊 استمع إلى الشرح'}
-function go(i){i=Math.max(0,Math.min(13,i));if(i!==st.i&&can(i))stopAu();if(!can(i)){modal(0,'أكمل هذه الشاشة أولًا','لا يمكنك الانتقال قبل إكمال التعلّم والنشاط في الشاشة الحالية.','حسنًا');return}st.i=i;save();r()}
-function r(){const recording=AUD[SC[st.i][0]];const g=SC[st.i][1];$('#tabs').innerHTML=TABS.map((t,k)=>`<button data-a="go" data-v="${t[1]}" class="${k==g?'on':''}">${t[0]}</button>`).join('');$('#screen').innerHTML=V[SC[st.i][0]]();const listenButton=$('#aud');listenButton.hidden=!recording;listenButton.dataset.v=recording||'';setListenLabel();{const on=document.querySelector('#tabs .on');if(on)try{on.scrollIntoView({inline:'center',block:'nearest'})}catch(e){}}$('#bar').style.width=(st.i+1)/14*100+'%';$('#pt').textContent=`${st.i+1} / 14`+(ok(st.i)?'':' – أكمل للمتابعة');$('#prev').disabled=st.i==0;$('#next').disabled=st.i==13||!ok(st.i);save()}
+function go(i){if(st.practice)return returnResults();i=Math.max(0,Math.min(SC.length-1,i));if(i!==st.i&&can(i))stopAu();if(!can(i)){modal(0,'أكمل هذه الشاشة أولًا','لا يمكنك الانتقال قبل إكمال التعلّم والنشاط في الشاشة الحالية.','حسنًا');return}st.i=i;save();r()}
+function r(){const recording=AUD[SC[st.i][0]];const g=SC[st.i][1];$('#tabs').innerHTML=TABS.map((t,k)=>`<button data-a="go" data-v="${t[1]}" class="${k==g?'on':''}">${t[0]}</button>`).join('');$('#screen').innerHTML=V[SC[st.i][0]]();const listenButton=$('#aud');listenButton.hidden=!recording;listenButton.dataset.v=recording||'';setListenLabel();{const on=document.querySelector('#tabs .on');if(on)try{on.scrollIntoView({inline:'center',block:'nearest'})}catch(e){}}$('#bar').style.width=(st.practice?12:st.i+1)/SC.length*100+'%';$('#pt').textContent=`${st.i+1} / ${SC.length}`+(ok(st.i)?'':' – أكمل للمتابعة');$('#prev').disabled=st.i==0;$('#next').disabled=st.i===SC.length-1||!ok(st.i);
+  $('#prev').textContent=st.practice?'إلغاء التدريب':'السابق ›';
+  $('#next').textContent=st.practice?'عودة للنتائج':'‹ التالي';
+  if(st.practice){$('#pt').textContent='تدريب اختياري';$('#tabs').querySelectorAll('button').forEach(b=>b.disabled=true)}
+  save()}
 function put(k){const s=st.a2;if(s.sel===null)return;s.done=0;s.p[s.sel]=k;s.sel=null;r()}
 document.addEventListener('click',e=>{const t=e.target.closest('[data-a]');if(!t||t.disabled)return;const a=t.dataset.a,v=t.dataset.v;
-if(a=='go')go(+v);else if(a=='next')go(st.i+1);else if(a=='prev')go(st.i-1);
+if(a=='practice')practice(+v);else if(a=='go')go(+v);else if(a=='next')go(st.i+1);else if(a=='prev')go(st.i-1);
 else if(a=='demo'){st.demo=+v;st.dv[+v]=1;r()}else if(a=='open'){st.open[v]=!st.open[v];st.sn[v]=1;r()}
 else if(a=='a1'){
-  st.a1=0;r();
+  attempt(0,!!A1[v][1]);st.a1=0;r();
   if(A1[v][1]){
     st.a1=1;if(st.tries){delete st.tries.word;delete st.tries.name;}
     modal(1,'أحسنت!','قارنت بين الكلمات واخترت مثالًا طويلًا ومتنوعًا يصعب توقّعه.','متابعة',r);
@@ -115,20 +148,20 @@ else if(a=='a1'){
 else if(a=='sel'){st.a2.sel=+v;r()}else if(a=='put'){put(v)}else if(a=='back'){st.a2.done=0;delete st.a2.p[v];r()}
 else if(a=='rs2'){if(st.tries)delete st.tries.sort;st.a2={p:{},sel:null,done:0};r()}
 else if(a=='chk'){
-  const bad=wrongGroups();st.a2.done=0;
+  const bad=wrongGroups();attempt(1,!bad.length);st.a2.done=0;
   if(!bad.length){
     st.a2.done=1;
     modal(1,'أحسنت التصنيف!','صنّفت البطاقات الست بشكل صحيح. تذكّر أن النمط المألوف قد يسهل تخمينه حتى لو احتوى على أرقام.','متابعة',r);
   }else review('sort','بعض البطاقات تحتاج إلى مراجعة. أيّها تستطيع توقّع نهايتها من بدايتها؟ اضغط البطاقة لإعادتها.','راجع سبب وضع كل بطاقة في مجموعتها. هل اعتمدت على الطول وحده؟ اضغط أي بطاقة لتغيير مكانها.');
 }
 else if(a=='a3'){
-  const k=st.a3.n,s=A3[k];
+  const k=st.a3.n,s=A3[k];attempt(3+k,+v===s[2]);
   if(+v===s[2])modal(1,'قرار موفّق!',s[3],'متابعة',()=>{st.a3.sc++;st.a3.n++;r()});
   else review('case'+k+'-'+v,choicesFeedback[k][v],['لو بقيت معلوماتك لدى شخص آخر، فمن يتحكّم في استخدامها؟','تخيّل أن الهدية غير حقيقية. ما الخطر على من يستجيب للرسالة؟','قارن أثر كل تصرّف على حسابك الآن وعلى حساباتك الأخرى.'][k]);
 }
 else if(a=='tile'){st.a4.done=0;st.a4.seq.push(+v);r()}else if(a=='rm'){st.a4.done=0;st.a4.seq.splice(+v,1);r()}else if(a=='rs4'){if(st.tries)CR.forEach((_,i)=>delete st.tries['rule'+i]);st.a4={seq:[],done:0};r()}
 else if(a=='chk4'){
-  const miss=missingRules();st.a4.done=0;
+  const miss=missingRules();if(st.a4.seq.length)attempt(2,!miss.length);st.a4.done=0;
   if(!miss.length){
     st.a4.done=1;
     modal(1,'أحسنت!','حقّقت جميع شروط النشاط. استخدم هذا المثال للتدريب فقط.','متابعة',r);
@@ -139,7 +172,7 @@ else if(a=='chk4'){
   }
 }
 else if(a=='rs3'){if(st.tries)Object.keys(st.tries).filter(k=>k.startsWith('case')).forEach(k=>delete st.tries[k]);st.a3={n:0,sc:0};r()}
-else if(a=='hint'){st.hs[v]=!st.hs[v];r()}else if(a=='wgo'){st.q.wg=1;save();setTimeout(r,60)}else if(a=='wgdone'){st.q.fin=1;go(13)}else if(a=='help'){modal(2,'مساعدة',(HELP[SC[st.i][0]]||'اضغط «التالي» للمتابعة.')+' يُفتح زر «التالي» بعد إكمال الشاشة، ويمكنك العودة بزر «السابق».','حسنًا')}
+else if(a=='hint'){st.hs[v]=!st.hs[v];r()}else if(a=='wgo'){st.q.wg=1;save();setTimeout(r,60)}else if(a=='wgdone'){st.q.fin=1;go(14)}else if(a=='help'){modal(2,'مساعدة',(HELP[SC[st.i][0]]||'اضغط «التالي» للمتابعة.')+' يُفتح زر «التالي» بعد إكمال الشاشة، ويمكنك العودة بزر «السابق».','حسنًا')}
 else if(a=='play'){
   if(au){stopAu();return}
   const recording=new Audio(asrc(v));au=recording;setListenLabel();
