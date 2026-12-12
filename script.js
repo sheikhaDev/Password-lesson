@@ -127,7 +127,21 @@ const AUD={home:'home',what:'what',props:'props',a4:'create',end:'end'};let au=n
 const asrc=v=>(window.AUDIO_DATA&&AUDIO_DATA[v])||''+v+'.m4a';
 function stopAu(){if(au){au.pause();au=null}setListenLabel()}
 function setListenLabel(){const button=$('#aud');if(button)button.textContent=au?'⏹ إيقاف الشرح':'🔊 استمع إلى الشرح'}
-function go(i){if(st.practice)return returnResults();i=Math.max(0,Math.min(SC.length-1,i));if(i!==st.i&&can(i))stopAu();if(!can(i)){modal(0,'أكمل هذه الشاشة أولًا','لا يمكنك الانتقال قبل إكمال التعلّم والنشاط في الشاشة الحالية.','حسنًا');return}st.i=i;save();r()}
+function nextStepMessage(){
+  if(ok(st.i))return 'اضغط على زر «التالي» أسفل الشاشة، وتابع الدرس بالترتيب.';
+  const task={
+    what:'اضغط على كلٍّ من الحسابين لتكتشف الفرق بينهما',
+    why:'افتح البطاقات الثلاث واقرأ ما فيها',
+    props:'افتح البطاقات الخمس لتتعرّف على خصائص كلمة المرور القوية',
+    prot:'اضغط على خطوات الحماية الثلاث بالترتيب من ١ إلى ٣',
+    a1:'اختر كلمة المرور الأقوى واضغط «متابعة» عند الإجابة الصحيحة',
+    a2:'صنّف البطاقات الست واضغط «تحقق». عند نجاحك اضغط «متابعة»',
+    a4:'كوّن كلمة مرور تدريبية واضغط «تحقق». عند نجاحك اضغط «متابعة»',
+    a3:'أجب عن المواقف الثلاثة واضغط «متابعة» بعد كل إجابة صحيحة'
+  };
+  return (task[SC[st.i][0]]||'أكمل المطلوب في هذه الشاشة')+'، ثم اضغط على زر «التالي» أسفل الشاشة.';
+}
+function go(i){if(st.practice)return returnResults();i=Math.max(0,Math.min(SC.length-1,i));if(i!==st.i&&can(i))stopAu();if(!can(i)){modal(2,'كيف أتابع الدرس؟',nextStepMessage(),'حسنًا');return}st.i=i;save();r()}
 function r(){const recording=AUD[SC[st.i][0]];const g=SC[st.i][1];$('#tabs').innerHTML=TABS.map((t,k)=>`<button data-a="go" data-v="${t[1]}" class="${k==g?'on':''}">${t[0]}</button>`).join('');$('#screen').innerHTML=V[SC[st.i][0]]();const listenButton=$('#aud');listenButton.hidden=!recording;listenButton.dataset.v=recording||'';setListenLabel();{const on=document.querySelector('#tabs .on');if(on)try{on.scrollIntoView({inline:'center',block:'nearest'})}catch(e){}}$('#bar').style.width=(st.practice?12:st.i+1)/SC.length*100+'%';$('#pt').textContent=`${st.i+1} / ${SC.length}`+(ok(st.i)?'':' – أكمل للمتابعة');$('#prev').disabled=st.i==0;$('#next').disabled=st.i===SC.length-1||!ok(st.i);
   $('#prev').textContent=st.practice?'إلغاء التدريب':'السابق ›';
   $('#next').textContent=st.practice?'عودة للنتائج':'‹ التالي';
